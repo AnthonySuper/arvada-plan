@@ -12,3 +12,11 @@ export const SITE_DESCRIPTION =
 
 /** Headline on the link-preview image. */
 export const PREVIEW_HEADLINE = "Arvada is planning for the next decade";
+
+/**
+ * The "Subscribe to YIMBY Arvada" sign-up form in EveryAction (a published Signup Form owned
+ * by the chapter). The Join section embeds it; SIGNUP_URL is its hosted page, used as a
+ * fallback link if the embed can't load.
+ */
+export const EVERYACTION_FORM_ID = "h66UF0bvg0y2jONvqyFamw2";
+export const SIGNUP_URL = `https://secure.ngpvan.com/${EVERYACTION_FORM_ID}`;
