@@ -1,0 +1,119 @@
+/* Mirrors the Intro banner, with the slant on the top edge instead of the bottom. */
+.container {
+  padding: calc(8 * var(--space)) var(--space) calc(6 * var(--space));
+  margin-top: calc(6 * var(--space));
+  background: var(--hero-gradient);
+  color: white;
+  clip-path: polygon(0 calc(4 * var(--space)), 100% 0, 100% 100%, 0 100%);
+}
+
+.content {
+  max-width: var(--measure);
+  margin: auto;
+  display: grid;
+  gap: calc(1.5 * var(--space));
+
+  > h2 {
+    font-size: var(--step-3);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  > p {
+    font-size: var(--step-1);
+    color: rgb(255 255 255 / 0.95);
+  }
+}
+
+/*
+ * The form sits on a light card in both color schemes. EveryAction's own stylesheet
+ * assumes a light background, so fighting it for dark mode isn't worth it.
+ */
+.card {
+  --card-ink: oklch(25% 0.02 250);
+  --card-muted: oklch(48% 0.02 250);
+  --card-brand: oklch(45% 0.12 var(--brand-hue));
+
+  /* EveryAction pads its form too, so keep ours small on phones. */
+  padding: calc(0.25 * var(--space));
+  border-radius: calc(2 * var(--radius));
+  background: white;
+  color: var(--card-ink);
+  color-scheme: light;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  /* Keeps the card from jumping in height while the form loads. */
+  min-height: 24rem;
+  --color-accent: var(--card-brand);
+
+  @media (min-width: 640px) {
+    padding: calc(1.5 * var(--space));
+  }
+
+  /* EveryAction's injected styles: retheme them to match the site. */
+  :global(.at) {
+    font-family: var(--font-sans);
+    color: var(--card-ink);
+  }
+
+  /* Our heading already says what this is. */
+  :global(.HeaderHtml) {
+    display: none;
+  }
+
+  :global(.at) legend {
+    font-weight: 700;
+    color: var(--card-ink);
+  }
+
+  :global(.at) input:not([type="checkbox"], [type="radio"], [type="submit"]),
+  :global(.at) select {
+    border-radius: var(--radius);
+    font-family: inherit;
+  }
+
+  :global(.at) input:focus,
+  :global(.at) select:focus {
+    border-color: var(--card-brand);
+    outline: 2px solid var(--card-brand);
+    outline-offset: 0;
+  }
+
+  /* The SMS disclaimer under its checkbox: fine print, with room above and below. */
+  :global(.at-row.at-legal),
+  :global(.at-row.SmsLegalDisclaimer) {
+    /* EveryAction leaves a big gap under the checkbox; tuck the fine print up to it. */
+    margin-top: calc(-0.5 * var(--space));
+    margin-bottom: var(--space);
+  }
+
+  :global(.at-legal) p {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--card-muted);
+  }
+
+  :global(.at-legal) a {
+    color: inherit;
+  }
+
+  :global(.at) input[type="submit"] {
+    border: 0;
+    border-radius: 999px;
+    background: var(--card-brand);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s var(--ease);
+
+    &:hover {
+      background: oklch(38% 0.1 var(--brand-hue));
+    }
+  }
+}
+
+.fallback {
+  margin: var(--space);
+  font-size: var(--step--1);
+  color: var(--card-muted);
+}
